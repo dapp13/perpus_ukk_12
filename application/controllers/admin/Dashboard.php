@@ -8,6 +8,7 @@ class Dashboard extends CI_Controller {
     if($this->session->userdata('role') != 'admin'){
       redirect('index.php/login');
     }
+    $this->load->database();
   }
 
   public function index()
@@ -26,10 +27,38 @@ class Dashboard extends CI_Controller {
     // 🔥 USER ONLINE
     $data['online'] = $this->db->get('online_user')->result();
 
-    // 🔍 FILTER BULAN (UNTUK CHART)
+    // ===============================
+    // 🔥 TAMBAHAN DASHBOARD PRO
+    // ===============================
+
+    // 📚 buku dipinjam
+    $this->db->where('status', 'dipinjam');
+    $data['buku_dipinjam'] = $this->db->count_all_results('transaksi');
+
+    // 📚 jumlah buku per judul
+$this->db->select('nama_buku, stok');
+$data['buku_per_judul'] = $this->db->get('buku')->result();
+
+    // 📚 buku tersedia (total stok)
+    $this->db->select_sum('stok');
+    $stok = $this->db->get('buku')->row();
+    $data['buku_tersedia'] = $stok->stok ? $stok->stok : 0;
+
+    // 🔄 peminjaman per bulan
+    $this->db->select('MONTH(tanggal_pinjam) as bulan, COUNT(*) as jumlah');
+    $this->db->group_by('MONTH(tanggal_pinjam)');
+    $data['peminjaman_bulan'] = $this->db->get('transaksi')->result();
+
+    // 📊 kategori buku (pakai penerbit biar aman)
+    $this->db->select('penerbit as kategori, COUNT(*) as jumlah');
+    $this->db->group_by('penerbit');
+    $data['kategori_buku'] = $this->db->get('buku')->result();
+
+    // ===============================
+    // 🔍 FILTER BULAN (RANKING)
+    // ===============================
     $bulan = $this->input->get('bulan');
 
-    // 📊 QUERY BUKU TERPOPULER
     $this->db->select('buku.nama_buku, COUNT(transaksi.id_buku) as total');
     $this->db->from('transaksi');
     $this->db->join('buku', 'buku.id_buku = transaksi.id_buku');
@@ -44,7 +73,7 @@ class Dashboard extends CI_Controller {
 
     $result = $this->db->get()->result();
 
-    // 🔥 FIX ERROR (INI YANG PENTING)
+    // 🔥 FIX ERROR
     $data['ranking'] = $result ? $result : [];
     $data['label_buku'] = !empty($result) ? array_column($result,'nama_buku') : [];
     $data['jumlah_pinjam'] = !empty($result) ? array_column($result,'total') : [];

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Siswa | SIPERPUS</title>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
         * {
             transition: 0.3s ease;
@@ -91,6 +93,13 @@
             margin-top: 30px;
         }
 
+        /* 🔥 WRAPPER CHART */
+        .chart-container {
+            width: 500px;
+            height: 300px;
+            margin: 20px auto;
+        }
+
         /* 🌙 DARK MODE */
         body.dark {
             background: #121212;
@@ -121,7 +130,6 @@
             color: #ccc;
         }
 
-        /* tombol dark */
         .dark-btn {
             position: absolute;
             top: 20px;
@@ -143,8 +151,20 @@
     <div class="profile">
         <div style="font-size: 40px;">📖</div>
         <h3><?= $this->session->userdata('username'); ?></h3>
-        <p>Anggota Perpustakaan</p>
-        <span class="status-badge">Aktif</span>
+       <h2>Anggota Perpustakaan</h2>
+
+<h3><?= isset($anggota) ? $anggota->nama_anggota : 'Anggota' ?></h3>
+
+<span style="
+    display:inline-block;
+    padding:5px 12px;
+    background:#28a745;
+    color:white;
+    border-radius:20px;
+    font-size:12px;
+">
+🟢 Online
+</span>
     </div>
 
     <nav>
@@ -153,6 +173,10 @@
         <a href="<?= base_url('index.php/siswa/riwayat') ?>">🕓 Riwayat</a>
     </nav>
 
+    <a href="<?= base_url('index.php/siswa/cetak_kartu') ?>" target="_blank">
+       🖨️ Cetak Kartu Anggota
+    </a>
+
     <a href="<?= base_url('index.php/logout') ?>" class="logout">🚪 Keluar</a>
 
 </div>
@@ -160,7 +184,6 @@
 <div class="main">
     <div class="card">
 
-        <!-- 🌙 tombol -->
         <button onclick="toggleDarkMode()" id="btnDark" class="dark-btn">🌙</button>
 
         <h2>📊 Beranda Pustaka</h2>
@@ -172,6 +195,16 @@
             "Kamu bisa tersesat di perpustakaan mana pun, berapa pun ukurannya.
             Tetapi, makin kamu tersesat, makin banyak hal yang akan kamu temukan."
             - Dhava Nuryansyah
+        </div>
+
+        <hr>
+
+        <h3>📚 Statistik Buku</h3>
+        <p>Total Buku: <strong><?= $total_buku; ?></strong></p>
+
+        <!-- 🔥 CHART SUDAH DIKECILKAN -->
+        <div class="chart-container">
+            <canvas id="chartBuku"></canvas>
         </div>
 
     </div>
@@ -192,11 +225,52 @@ function toggleDarkMode() {
     }
 }
 
-// auto load
+// auto load dark mode
 if (localStorage.getItem('darkMode') === 'on') {
     document.body.classList.add('dark');
     document.getElementById('btnDark').innerHTML = '☀️';
 }
+
+// ================== CHART ==================
+var ctx = document.getElementById('chartBuku').getContext('2d');
+
+var chartBuku = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [
+            <?php foreach($buku_kategori as $b){ ?>
+                "<?= $b->kategori; ?>",
+            <?php } ?>
+        ],
+        datasets: [{
+            label: 'Jumlah Buku',
+            data: [
+                <?php foreach($buku_kategori as $b){ ?>
+                    <?= $b->jumlah; ?>,
+                <?php } ?>
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+<?php if ($this->session->flashdata('login_success')) : ?>
+Swal.fire({
+    icon: 'success',
+    title: 'Login Berhasil!',
+    text: 'Selamat datang 👋',
+    showConfirmButton: false,
+    timer: 2000
+});
+<?php endif; ?>
 </script>
 
 </body>

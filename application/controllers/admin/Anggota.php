@@ -58,4 +58,14 @@ class Anggota extends CI_Controller {
         $this->Anggota_model->delete($id);
         redirect('admin/anggota');
     }
+
+
+    public function cetak_kartu($id)
+{
+    $data['anggota'] = $this->db
+        ->get_where('anggota', ['id_anggota' => $id])
+        ->row();
+
+    $this->load->view('admin/kartu_anggota', $data);
+}
 }

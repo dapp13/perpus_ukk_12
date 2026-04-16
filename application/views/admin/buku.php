@@ -194,27 +194,27 @@
                     <th>Aksi</th>
                 </tr>
             </thead>
-            <tbody>
-                <?php foreach($buku as $b): ?>
-                <tr>
-                    <td><span class="id-label"><?= $b->id_buku ?></span></td>
-                    <td style="font-weight: bold; text-align: left;"><?= $b->nama_buku ?></td>
-                    <td><?= $b->penerbit ?></td>
-                    <td><?= $b->tahun_terbit ?></td>
-                    <td><span class="stok-label"><?= $b->stok ?> </span></td>
-                    <td>
-                        <div class="aksi">
-                            <a href="<?= base_url('index.php/admin/buku/edit/'.$b->id_buku) ?>" class="btn-edit"> Edit </a>
-                            <a href="<?= base_url('index.php/admin/buku/hapus/'.$b->id_buku) ?>" 
-                               class="btn-hapus"
-                               onclick="return confirm('Hapus buku ini dari katalog?')">
-                               Hapus
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
+          <tbody>
+    <?php $no = 1; ?>
+    <?php foreach($buku as $b): ?>
+    <tr>
+        <td>
+            <span class="id-label"><?= $no++; ?></span>
+        </td>
+
+        <td><?= $b->nama_buku ?></td>
+        <td><?= $b->penerbit ?></td>
+        <td><?= $b->tahun_terbit ?></td>
+        <td><?= $b->stok ?></td>
+
+        <td class="aksi" style="text-align:center;">
+            <a href="<?= base_url('index.php/admin/buku/edit/'.$b->id_buku) ?>" class="edit">Edit</a>
+            <a href="<?= base_url('index.php/admin/buku/hapus/'.$b->id_buku) ?>"
+               onclick="return confirm('Hapus buku ini?')" class="hapus">Hapus</a>
+        </td>
+    </tr>
+    <?php endforeach; ?>
+</tbody>
         </table>
 
     </div>

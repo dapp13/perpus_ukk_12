@@ -138,6 +138,7 @@
             text-decoration: underline;
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body>
@@ -164,6 +165,28 @@
         <a href="<?= base_url('index.php/register') ?>">Daftar Keanggotaan</a>
     </div>
 </div>
+
+<script>
+<?php if ($this->session->flashdata('login_success')) : ?>
+Swal.fire({
+    icon: 'success',
+    title: 'Login Berhasil!',
+    text: 'Selamat datang 👋',
+    showConfirmButton: false,
+    timer: 2000,
+    timerProgressBar: true
+});
+<?php endif; ?>
+
+<?php if ($this->session->flashdata('login_error')) : ?>
+Swal.fire({
+    icon: 'error',
+    title: 'Login Gagal!',
+    text: 'Username atau password salah',
+    confirmButtonColor: '#d33'
+});
+<?php endif; ?>
+</script>
 
 </body>
 </html>

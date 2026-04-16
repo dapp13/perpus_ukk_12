@@ -165,7 +165,7 @@
         <table>
             <thead>
                 <tr>
-                    <th>No. Ref</th>
+                    <th>No</th>
                     <th>Nama Anggota</th>
                     <th>Judul Buku</th>
                     <th>Tgl Pinjam</th>
@@ -176,43 +176,57 @@
                 </tr>
             </thead>
             <tbody>
-                <?php 
-                foreach($transaksi as $t): 
-                    $denda = 0;
-                    if($t->status == 'dikembalikan' && $t->tanggal_kembali){
-                        $tgl_pinjam = strtotime($t->tanggal_pinjam);
-                        $tgl_kembali = strtotime($t->tanggal_kembali);
-                        $selisih_hari = ceil(($tgl_kembali - $tgl_pinjam) / (60*60*24)) - 7;
-                        if($selisih_hari > 0){
-                            $denda = $selisih_hari * 1000;
-                        }
-                    }
+    <?php $no = 1; ?>
+    <?php foreach($transaksi as $t): ?>
+
+        <?php 
+        $denda = 0;
+        if($t->status == 'dikembalikan' && $t->tanggal_kembali){
+            $tgl_pinjam = strtotime($t->tanggal_pinjam);
+            $tgl_kembali = strtotime($t->tanggal_kembali);
+            $selisih_hari = ceil(($tgl_kembali - $tgl_pinjam) / (60*60*24)) - 7;
+            if($selisih_hari > 0){
+                $denda = $selisih_hari * 1000;
+            }
+        }
+        ?>
+
+        <tr>
+            <td>
+                <span class="id-text">
+                    <?= str_pad($no++,  "0", STR_PAD_LEFT); ?>
+                </span>
+            </td>
+
+            <td style="text-align: left; font-weight: bold;"><?= $t->nama_anggota ?></td>
+            <td style="text-align: left; font-style: italic;"><?= $t->nama_buku ?></td>
+            <td><?= date('d/m/Y', strtotime($t->tanggal_pinjam)) ?></td>
+            <td>
+                <?= $t->tanggal_kembali 
+                    ? date('d/m/Y', strtotime($t->tanggal_kembali)) 
+                    : '<span style="color:#aaa">—</span>' 
                 ?>
-                <tr>
-                    <td><span class="id-text"><?= $t->id_transaksi ?></span></td>
-                    <td style="text-align: left; font-weight: bold;"><?= $t->nama_anggota ?></td>
-                    <td style="text-align: left; font-style: italic;"><?= $t->nama_buku ?></td>
-                    <td><?= date('d/m/Y', strtotime($t->tanggal_pinjam)) ?></td>
-                    <td><?= $t->tanggal_kembali ? date('d/m/Y', strtotime($t->tanggal_kembali)) : '<span style="color:#aaa">—</span>' ?></td>
-                    <td>
-                        <span class="badge <?= $t->status == 'dipinjam' ? 'status-dipinjam' : 'status-kembali' ?>">
-                            <?= $t->status ?>
-                        </span>
-                    </td>
-                    <td><span class="denda-text"><?= number_format($denda, 0, ',', '.') ?></span></td>
-                    <td class="aksi">
-                        <a href="<?= base_url('index.php/admin/transaksi/detail/'.$t->id_transaksi) ?>" class="detail">Detail</a>
-                        
-                        <?php if($t->status == 'dipinjam'): ?>
-                            | <a href="<?= base_url('index.php/admin/transaksi/kembali/'.$t->id_transaksi) ?>" class="kembali">Kembalikan</a>
-                        <?php endif; ?>
-                        
-                        | <a href="<?= base_url('index.php/admin/transaksi/hapus/'.$t->id_transaksi) ?>"
-                           onclick="return confirm('Hapus catatan transaksi ini?')" class="hapus">Hapus</a>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
+            </td>
+            <td>
+                <span class="badge <?= $t->status == 'dipinjam' ? 'status-dipinjam' : 'status-kembali' ?>">
+                    <?= $t->status ?>
+                </span>
+            </td>
+            <td><span class="denda-text"><?= number_format($denda, 0, ',', '.') ?></span></td>
+            <td class="aksi">
+                <a href="<?= base_url('index.php/admin/transaksi/detail/'.$t->id_transaksi) ?>" class="detail">Detail</a>
+
+                <?php if($t->status == 'dipinjam'): ?>
+                    | <a href="<?= base_url('index.php/admin/transaksi/kembali/'.$t->id_transaksi) ?>" class="kembali">Kembalikan</a>
+                <?php endif; ?>
+
+                | <a href="<?= base_url('index.php/admin/transaksi/hapus/'.$t->id_transaksi) ?>"
+                   onclick="return confirm('Hapus catatan transaksi ini?')" class="hapus">Hapus</a>
+            </td>
+        </tr>
+
+    <?php endforeach; ?>
+</tbody>
         </table>
 
     </div>

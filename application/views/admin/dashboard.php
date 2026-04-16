@@ -1,261 +1,385 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin | SIPERPUS</title>
+<meta charset="UTF-8">
+<title>Dashboard Admin | SIPERPUS</title>
 
-    <style>
-        /* Menggunakan font serif untuk kesan literatur klasik */
-        body {
-            margin: 0;
-            font-family: 'Georgia', serif;
-            display: flex;
-            background-color: #f4f1ea; /* Krem kertas */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
-            min-height: 100vh;
-        }
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        /* 🔹 SIDEBAR (Gaya Punggung Buku) */
-        .sidebar {
-            width: 260px;
-            background: #ffffff;
-            border-right: 8px solid #8d6e63; /* Seperti tebal buku */
-            padding: 30px 20px;
-            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-        }
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    display: flex;
+    background-color: #f4f1ea;
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    color: #3e2723;
+    min-height: 100vh;
+}
 
-        .sidebar h2 {
-            color: #5d4037;
-            font-size: 1.5rem;
-            text-align: center;
-            border-bottom: 2px double #d7ccc8;
-            padding-bottom: 15px;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-        }
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 8px solid #8d6e63;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
 
-        .sidebar small {
-            color: #8d6e63;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: bold;
-            margin-left: 10px;
-        }
+.sidebar h2 {
+    text-align: center;
+    border-bottom: 2px double #d7ccc8;
+    padding-bottom: 15px;
+}
 
-        .sidebar a {
-            display: block;
-            padding: 12px 15px;
-            margin: 8px 0;
-            color: #4e342e;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: 0.3s;
-            font-size: 14px;
-            font-weight: 500;
-        }
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin: 5px 0;
+    text-decoration: none;
+    color: #4e342e;
+}
 
-        .sidebar a:hover {
-            background: #fdfaf0;
-            color: #8d6e63;
-            padding-left: 20px; /* Efek geser sedikit */
-        }
+.logout {
+    margin-top: auto;
+    color: red;
+}
 
-        .logout {
-            margin-top: auto !important;
-            background: #efede7;
-            border: 1px solid #d7ccc8;
-            text-align: center;
-            color: #d32f2f !important;
-        }
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 30px;
+}
 
-        .logout:hover {
-            background: #d32f2f !important;
-            color: white !important;
-        }
+.header {
+    background: #2c3e50;
+    padding: 30px;
+    color: white;
+    border-radius: 8px;
+}
 
-        /* 🔹 MAIN */
-        .main {
-            flex: 1;
-            padding: 30px;
-            overflow-y: auto;
-        }
+/* STAT BOX */
+.stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
 
-        /* 🔹 HEADER (Gaya Sampul Buku) */
-        .header {
-            background: #2c3e50; /* Biru tinta tua */
-            padding: 35px;
-            border-radius: 4px;
-            color: #f4f1ea;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            position: relative;
-        }
+.stat-box {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    text-align: center;
+    color: #0f2841;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
 
-        .header h2 {
-            margin: 0;
-            font-size: 1.8rem;
-            letter-spacing: 1px;
-        }
+.stat-box h3 {
+    font-size: 38px;
+    margin: 0;
+}
 
-        .header p {
-            margin: 5px 0 0;
-            opacity: 0.8;
-            font-style: italic;
-        }
+.stat-box p {
+    font-size: 13px;
+    color: #a12f05;
+    text-transform: uppercase;
+}
 
-        /* 🔹 CARD STATS */
-        .stats {
-            display: flex;
-            gap: 20px;
-            margin-top: 25px;
-        }
+/* GRID CHART */
+.content {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
 
-        .stat-box {
-            flex: 1;
-            background: white;
-            padding: 20px;
-            border-radius: 2px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-bottom: 4px solid #8d6e63; /* Aksen kayu */
-            transition: transform 0.3s;
-        }
+/* CARD */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 
-        .stat-box:hover {
-            transform: translateY(-5px);
-        }
+    /* 🔥 bikin chart stabil */
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+}
 
-        .stat-box h3 {
-            margin: 0;
-            font-size: 28px;
-            color: #2c3e50;
-            font-family: 'Courier New', Courier, monospace; /* Angka seperti mesin tik */
-        }
+.card h4 {
+    margin: 0 0 10px 0;
+}
 
-        .stat-box p {
-            margin: 5px 0 0;
-            color: #8d6e63;
-            text-transform: uppercase;
-            font-size: 12px;
-            font-weight: bold;
-        }
+/* CHART FIX LANDSCAPE */
+canvas {
+    width: 100% !important;
+    height: 240px !important;
+}
 
-        /* 🔹 CONTENT */
-        .content {
-            margin-top: 30px;
-        }
+/* 🔥 ANIMASI GLOBAL */
+.stat-box,
+.card {
+    transition: all 0.25s ease-in-out;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 4px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            border: 1px solid #e0e0e0;
-        }
+/* ✨ HOVER EFFECT STAT BOX */
+.stat-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+}
 
-        .card h4 {
-            margin-top: 0;
-            color: #5d4037;
-            border-left: 4px solid #2c3e50;
-            padding-left: 10px;
-        }
+/* ✨ HOVER EFFECT CARD (CHART) */
+.card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+    cursor: pointer;
+}
 
-        /* Chart Canvas */
-        canvas {
-            max-height: 300px;
-        }
-    </style>
+/* ✨ SIDEBAR MENU ANIMATION */
+.sidebar a {
+    transition: all 0.2s ease-in-out;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #f1f1f1;
+    padding-left: 18px;
+}
+
+/* ✨ HEADER ANIMATION */
+.header {
+    transition: all 0.3s ease-in-out;
+}
+
+.header:hover {
+    transform: scale(1.01);
+}
+
+</style>
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
 <div class="sidebar">
     <h2>📖 SIPERPUS</h2>
 
-    <small>Arsip Data</small>
-    <a href="<?= base_url('index.php/admin/dashboard') ?>">🏠 Dashboard Utama</a>
-    <a href="<?= base_url('index.php/admin/anggota') ?>">👤 Kelola Anggota</a>
-    <a href="<?= base_url('index.php/admin/buku') ?>">📚 Kelola Buku</a>
-    <a href="<?= base_url('index.php/admin/transaksi') ?>">🔄 Kelola Transaksi</a>
-    <a href="<?= base_url('index.php/admin/laporan') ?>">📊 Laporan </a>
-
-    <a href="<?= base_url('index.php/logout') ?>" class="logout">🚪 Keluar</a>
+    <a href="<?= base_url('index.php/admin/anggota') ?>">👤 Anggota</a>
+    <a href="<?= base_url('index.php/admin/buku') ?>">📚 Buku</a>
+    <a href="<?= base_url('index.php/admin/transaksi') ?>">🔄 Transaksi</a>
+    <a href="<?= base_url('index.php/admin/laporan') ?>">📊 Laporan</a>
+    <a href="<?= base_url('index.php/admin/anggota') ?>">🖨️ Cetak Kartu</a>
+    <a href="<?= base_url('index.php/logout') ?>" class="logout">🚪 Logout</a>
 </div>
 
+<!-- MAIN -->
 <div class="main">
 
-    <div class="header">
-        
-        <h2>📊 Ringkasan Pustaka</h2>
-        <p>Salam Literasi, Admin 👋</p>
-        
-        <div class="stats">
-            <div class="stat-box">
-                <h3><?= $total_anggota ?? 0 ?></h3>
-                <p>Anggota</p>
-            </div>
+<!-- HEADER -->
+<div class="header">
+    <h2>📊 Ringkasan Pustaka</h2>
+    <p>Salam Literasi, Admin 👋</p>
 
-            <div class="stat-box">
-                <h3><?= $total_petugas ?? 1 ?></h3>
-                <p>Petugas</p>
-            </div>
-
-            <div class="stat-box">
-                <h3><?= $total_buku ?? 0 ?></h3>
-                <p>Koleksi Buku</p>
-            </div>
-
-            <div class="stat-box">
-                <h3><?= $total_transaksi ?? 0 ?></h3>
-                <p>Peminjaman</p>
-            </div>
+    <div class="stats">
+        <div class="stat-box">
+            <h3><?= $total_anggota ?? 0 ?></h3>
+            <p>Anggota</p>
         </div>
+
+        <div class="stat-box">
+            <h3><?= $total_petugas ?? 1 ?></h3>
+            <p>Petugas</p>
+        </div>
+
+        <div class="stat-box">
+            <h3><?= $total_buku ?? 0 ?></h3>
+            <p>Buku</p>
+        </div>
+
+        <div class="stat-box">
+            <h3><?= $total_transaksi ?? 0 ?></h3>
+            <p>Transaksi</p>
+        </div>
+    </div>
+</div>
+
+<!-- CHART GRID -->
+<div class="content">
+
+    <div class="card">
+        <h4>📊 Statistik Sistem</h4>
+        <canvas id="chartStatistik"></canvas>
+    </div>
+
+    <div class="card">
+        <h4>📚 Buku per Judul</h4>
+        <canvas id="chartJudul"></canvas>
+    </div>
+
+    <div class="card">
+        <h4>📈 Buku Terpopuler</h4>
+        <canvas id="chartRanking"></canvas>
+    </div>
+
+    <div class="card">
+        <h4>📚 Status Buku</h4>
+        <canvas id="chartStatus"></canvas>
+    </div>
+
+    <div class="card">
+        <h4>🔄 Peminjaman per Bulan</h4>
+        <canvas id="chartBulan"></canvas>
+    </div>
+
+    <div class="card">
+        <h4>📊 Kategori Buku</h4>
+        <canvas id="chartKategori"></canvas>
     </div>
 
 
 
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</div>
 
 <script>
-const ctx = document.getElementById('chartBuku');
 
-new Chart(ctx, {
+// 📊 Statistik Sistem
+new Chart(document.getElementById('chartStatistik'), {
     type: 'bar',
     data: {
-        labels: <?= json_encode($label_buku ?? ['Buku A', 'Buku B', 'Buku C']) ?>,
+        labels: ['Anggota', 'Buku', 'Transaksi'],
         datasets: [{
-            label: 'Jumlah Dipinjam',
-            data: <?= json_encode($jumlah_pinjam ?? [12, 19, 3]) ?>,
-            backgroundColor: '#8d6e63', // Warna cokelat kayu
-            borderColor: '#5d4037',
-            borderWidth: 1
+            label: 'Jumlah Data',
+            data: [
+                <?= $total_anggota ?? 0 ?>,
+                <?= $total_buku ?? 0 ?>,
+                <?= $total_transaksi ?? 0 ?>
+            ],
+            backgroundColor: ['#ff6384', '#36a2eb', '#ffce56']
         }]
     },
     options: {
-        scales: {
-            y: {
-                beginAtZero: true
-            }
-        },
-        plugins: {
-            legend: {
-                labels: {
-                    font: {
-                        family: 'Georgia'
-                    }
-                }
-            }
-        }
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } }
     }
 });
 
+
+// 📚 Buku per Judul
+new Chart(document.getElementById('chartJudul'), {
+    type: 'bar',
+    data: {
+        labels: [
+            <?php if(!empty($buku_per_judul)) foreach($buku_per_judul as $b){ ?>
+                "<?= $b->nama_buku ?>",
+            <?php } ?>
+        ],
+        datasets: [{
+            label: 'Jumlah Buku',
+            data: [
+                <?php if(!empty($buku_per_judul)) foreach($buku_per_judul as $b){ ?>
+                    <?= $b->stok ?>,
+                <?php } ?>
+            ],
+            backgroundColor: '#15ff00'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+
+// 📈 Ranking
+new Chart(document.getElementById('chartRanking'), {
+    type: 'bar',
+    data: {
+        labels: <?= json_encode($label_buku ?? []) ?>,
+        datasets: [{
+            label: 'Dipinjam',
+            data: <?= json_encode($jumlah_pinjam ?? []) ?>,
+            backgroundColor: '#ff00ff'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+
+// 📚 Status
+new Chart(document.getElementById('chartStatus'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Dipinjam', 'Tersedia'],
+        datasets: [{
+            data: [<?= $buku_dipinjam ?? 0 ?>, <?= $buku_tersedia ?? 0 ?>]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+
+// 🔄 Bulan
+new Chart(document.getElementById('chartBulan'), {
+    type: 'bar',
+    data: {
+        labels: [
+            <?php if(!empty($peminjaman_bulan)) foreach($peminjaman_bulan as $p){ ?>
+                "<?= $p->bulan ?>",
+            <?php } ?>
+        ],
+        datasets: [{
+            label: 'Peminjaman',
+            data: [
+                <?php if(!empty($peminjaman_bulan)) foreach($peminjaman_bulan as $p){ ?>
+                    <?= $p->jumlah ?>,
+                <?php } ?>
+            ],
+            backgroundColor: '#36a2eb'
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+
+
+// 📊 Kategori
+new Chart(document.getElementById('chartKategori'), {
+    type: 'pie',
+    data: {
+        labels: [
+            <?php if(!empty($kategori_buku)) foreach($kategori_buku as $k){ ?>
+                "<?= $k->kategori ?>",
+            <?php } ?>
+        ],
+        datasets: [{
+            data: [
+                <?php if(!empty($kategori_buku)) foreach($kategori_buku as $k){ ?>
+                    <?= $k->jumlah ?>,
+                <?php } ?>
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
 
 
 </script>

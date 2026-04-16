@@ -179,6 +179,15 @@
                 -webkit-print-color-adjust: exact;
             }
         }
+
+        input, select {
+    padding: 10px;
+    border: 1px solid #d7ccc8;
+    border-radius: 2px;
+    font-family: 'Georgia', serif;
+    outline: none;
+    width: 150px; /* samain ukuran */
+}
     </style>
 </head>
 
@@ -187,30 +196,71 @@
 <div class="wrapper">
     <h2>📊 Laporan Sirkulasi Pustaka</h2>
 
-    <div class="container">
+    <div class="container" id="laporanPDF">
 
         <form method="get">
-            <div class="filter-group">
-                <label>Tanggal Awal</label>
-                <input type="date" name="tgl_awal">
-            </div>
 
-            <div class="filter-group">
-                <label>Tanggal Akhir</label>
-                <input type="date" name="tgl_akhir">
-            </div>
+    <div class="filter-group">
+        <label>Jenis Laporan</label>
+        <select name="jenis" id="jenis" onchange="aturFilter()">
+            <option value="">-- Pilih --</option>
+            <option value="harian">Harian</option>
+            <option value="bulanan">Bulanan</option>
+            <option value="tahunan">Tahunan</option>
+        </select>
+    </div>
 
-            <div class="filter-group">
-                <label>Cari Nama</label>
-                <input type="text" name="nama" placeholder="Ketik nama...">
-            </div>
+    <!-- 🔥 HARIAN -->
+    <div class="filter-group" id="form_harian" style="display:none;">
+        <label>Tanggal</label>
+        <input type="date" name="tgl_awal">
+    </div>
 
-            <button type="submit" class="btn btn-filter">Filter Laporan</button>
+    <!-- 🔥 BULANAN -->
+    <div class="filter-group" id="form_bulanan" style="display:none;">
+        <label>Bulan</label>
+        <input type="number" name="bulan" placeholder="1-12">
+    </div>
 
-            <button type="button" onclick="window.print()" class="btn btn-print">
-                🖨️ Cetak Laporan
-            </button>
-        </form>
+    <div class="filter-group" id="form_bulanan2" style="display:none;">
+        <label>Tahun</label>
+        <input type="number" name="tahun" placeholder="2025">
+    </div>
+
+    <!-- 🔥 TAHUNAN -->
+    <div class="filter-group" id="form_tahunan" style="display:none;">
+        <label>Tahun</label>
+        <input type="number" name="tahun" placeholder="2025">
+    </div>
+
+    <!-- 🔥 RANGE (opsional) -->
+    <div class="filter-group">
+        <label>Tanggal Awal</label>
+        <input type="date" name="tgl_awal_range">
+    </div>
+
+    <div class="filter-group">
+        <label>Tanggal Akhir</label>
+        <input type="date" name="tgl_akhir">
+    </div>
+
+    <!-- 🔍 NAMA -->
+    <div class="filter-group">
+        <label>Cari Nama</label>
+        <input type="text" name="nama" placeholder="Ketik nama...">
+    </div>
+
+    <button type="submit" class="btn btn-filter">Filter</button>
+
+    <button type="button" onclick="window.print()" class="btn btn-print">
+    🖨️ Cetak
+</button>
+
+<button type="button" onclick="downloadPDF()" class="btn btn-filter">
+    📥 Download PDF
+</button>
+
+</form>
 
         <div class="stats-box">
             <h3>Total Koleksi Keluar: <?= $total_buku ?> Buku</h3>
@@ -240,6 +290,46 @@
 
     </div>
 </div>
+
+<script>
+function aturFilter(){
+    let jenis = document.getElementById('jenis').value;
+
+    document.getElementById('form_harian').style.display = 'none';
+    document.getElementById('form_bulanan').style.display = 'none';
+    document.getElementById('form_bulanan2').style.display = 'none';
+    document.getElementById('form_tahunan').style.display = 'none';
+
+    if(jenis === 'harian'){
+        document.getElementById('form_harian').style.display = 'block';
+    }
+    else if(jenis === 'bulanan'){
+        document.getElementById('form_bulanan').style.display = 'block';
+        document.getElementById('form_bulanan2').style.display = 'block';
+    }
+    else if(jenis === 'tahunan'){
+        document.getElementById('form_tahunan').style.display = 'block';
+    }
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPDF(){
+    const element = document.getElementById('laporanPDF');
+
+    const opt = {
+        margin: 0.5,
+        filename: 'laporan-sirkulasi-siperpus.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save();
+}
+</script>
+
 
 </body>
 </html>
