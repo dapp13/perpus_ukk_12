@@ -22,13 +22,15 @@ class Anggota extends CI_Controller {
     // Simpan anggota baru
    public function simpan()
 {
-    $data = [
-        'nama_anggota' => $this->input->post('nama_anggota'),
-        'alamat'       => $this->input->post('alamat'),
-        'telp'         => $this->input->post('telp')
-    ];
+   $data = [
+    'nama_anggota' => $this->input->post('nama_anggota'),
+    'alamat'       => $this->input->post('alamat'),
+    'telp'         => $this->input->post('telp'),
+    'kelas'        => $this->input->post('kelas'),
+    'jurusan'      => $this->input->post('jurusan')
+];
 
-    $this->db->insert('anggota', $data);
+$this->db->insert('anggota', $data);
 
     // ambil data terakhir yang baru diinput
     $data['id_anggota'] = $this->db->insert_id();

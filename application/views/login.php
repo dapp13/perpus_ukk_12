@@ -4,134 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | SIPERPUS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
 
     <style>
-        /* Menggunakan font serif untuk kesan literatur klasik */
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-body: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --white: #ffffff;
+        }
+
         body {
-            font-family: 'Georgia', serif;
             margin: 0;
-            background-color: #f4f1ea; /* Krem kertas */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                              radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            /* Efek gradient background halus agar senada dengan hero landing page */
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            color: var(--text-main);
         }
 
         .login-card {
-            background: #ffffff;
+            background: var(--white);
             width: 100%;
-            max-width: 380px;
+            max-width: 400px;
             padding: 40px;
-            border-radius: 4px; /* Border radius kecil untuk kesan kaku/formal */
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-left: 10px solid #8d6e63; /* Aksen jilidan buku cokelat kayu */
-            position: relative;
-        }
-
-        /* Dekorasi sudut (opsional untuk kesan dokumen tua) */
-        .login-card::after {
-            content: "";
-            position: absolute;
-            top: 10px; right: 10px;
-            width: 20px; height: 20px;
-            border-top: 2px solid #d7ccc8;
-            border-right: 2px solid #d7ccc8;
-        }
-
-        .brand-icon {
-            font-size: 50px;
-            display: block;
-            margin-bottom: 10px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
             text-align: center;
+        }
+
+        .brand-logo {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
         }
 
         .login-card h3 {
-            margin-top: 0;
-            margin-bottom: 8px;
-            color: #5d4037; /* Cokelat tua */
-            font-weight: bold;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
         }
 
         .login-card p {
-            text-align: center;
-            color: #8d6e63;
-            font-size: 14px;
-            font-style: italic;
-            margin-bottom: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            margin-bottom: 32px;
         }
 
         .form-group {
             margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
         }
 
         .form-group input {
             width: 100%;
-            padding: 12px 15px;
-            border-radius: 2px;
-            border: 1px solid #d7ccc8;
-            background-color: #fafafa;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            background-color: #fcfcfc;
             box-sizing: border-box;
-            font-family: 'Georgia', serif;
-            font-size: 14px;
-            transition: all 0.3s;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
             outline: none;
         }
 
         .form-group input:focus {
-            border-color: #8d6e63;
-            background-color: #ffffff;
-            box-shadow: 0 0 5px rgba(141, 110, 99, 0.2);
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         }
 
-        button {
+        button.btn-login {
             width: 100%;
             padding: 14px;
-            background-color: #2c3e50; /* Biru tinta tua */
+            background: var(--primary);
             border: none;
-            border-radius: 2px;
-            color: #f4f1ea;
-            font-weight: bold;
-            font-size: 14px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
             cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 3px 3px 0px #1a252f; /* Hard shadow modern */
-            transition: 0.2s;
+            transition: all 0.3s ease;
             margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
         }
 
-        button:hover {
-            background-color: #34495e;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px #1a252f;
+        button.btn-login:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.35);
         }
 
-        button:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px #1a252f;
+        .btn-back {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            color: var(--primary);
         }
 
         .divider {
             height: 1px;
-            background: linear-gradient(to right, transparent, #d7ccc8, transparent);
-            margin: 25px 0;
+            background: #e2e8f0;
+            margin: 30px 0;
         }
 
         .footer-link {
-            text-align: center;
-            font-size: 13px;
-            color: #5d4037;
+            font-size: 0.9rem;
+            color: var(--text-muted);
         }
 
         .footer-link a {
             text-decoration: none;
-            color: #2c3e50;
-            font-weight: bold;
+            color: var(--primary);
+            font-weight: 700;
         }
 
         .footer-link a:hover {
@@ -144,48 +157,59 @@
 <body>
 
 <div class="login-card">
-    <span class="brand-icon">📜</span>
+    <div class="brand-logo">📚</div>
     <h3>SIPERPUS</h3>
-    <p>Silahkan verifikasi identitas untuk masuk</p>
+    <p>Masuk untuk mengelola literasi Anda</p>
 
     <form method="post" action="<?= base_url('index.php/auth/proses_login') ?>">
         <div class="form-group">
-            <input type="text" name="username" placeholder="Nama Pengguna" required>
+            <label>Nama Pengguna</label>
+            <input type="text" name="username" placeholder="Masukkan username" required>
         </div>
         <div class="form-group">
-            <input type="password" name="password" placeholder="Kata Sandi" required>
+            <label>Kata Sandi</label>
+            <input type="password" name="password" placeholder="••••••••" required>
         </div>
-        <button type="submit">Buka Akses Sistem</button>
+        <button type="submit" class="btn-login">Buka Akses Sistem</button>
     </form>
+
+    <a href="<?= base_url(); ?>" class="btn-back">
+        ← Kembali ke Beranda
+    </a>
 
     <div class="divider"></div>
 
     <div class="footer-link">
-        Belum terdaftar sebagai anggota? <br>
-        <a href="<?= base_url('index.php/register') ?>">Daftar Keanggotaan</a>
+        Belum punya akun? 
+        <a href="<?= base_url('index.php/register') ?>">Daftar Sekarang</a>
     </div>
 </div>
 
 <script>
-<?php if ($this->session->flashdata('login_success')) : ?>
-Swal.fire({
-    icon: 'success',
-    title: 'Login Berhasil!',
-    text: 'Selamat datang 👋',
-    showConfirmButton: false,
-    timer: 2000,
-    timerProgressBar: true
-});
-<?php endif; ?>
+    <?php if ($this->session->flashdata('login_success')) : ?>
+    Swal.fire({
+        icon: 'success',
+        title: 'Selamat Datang!',
+        text: 'Berhasil masuk ke sistem.',
+        showConfirmButton: false,
+        timer: 2000,
+        timerProgressBar: true,
+        padding: '2rem',
+        customClass: {
+            popup: 'border-radius-20'
+        }
+    });
+    <?php endif; ?>
 
-<?php if ($this->session->flashdata('login_error')) : ?>
-Swal.fire({
-    icon: 'error',
-    title: 'Login Gagal!',
-    text: 'Username atau password salah',
-    confirmButtonColor: '#d33'
-});
-<?php endif; ?>
+    <?php if ($this->session->flashdata('login_error')) : ?>
+    Swal.fire({
+        icon: 'error',
+        title: 'Akses Ditolak',
+        text: 'Username atau password tidak sesuai.',
+        confirmButtonColor: '#4f46e5',
+        padding: '2rem'
+    });
+    <?php endif; ?>
 </script>
 
 </body>

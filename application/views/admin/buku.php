@@ -1,224 +1,222 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Koleksi Buku | SIPERPUS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog Buku | SIPERPUS</title>
 
-    <style>
-        /* Menggunakan font serif untuk kesan katalog klasik */
-        body {
-            font-family: 'Georgia', serif;
-            margin: 0;
-            padding: 40px 20px;
-            background-color: #f4f1ea; /* Krem kertas */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
-        }
+<style>
+:root {
+    --primary: #2d6cdf;
+    --dark: #1e3a8a;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #334155;
+    --border: #e2e8f0;
+}
 
-        .wrapper {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
 
-        h2 {
-            color: #5d4037;
-            text-align: center;
-            font-size: 2rem;
-            border-bottom: 3px double #d7ccc8;
-            padding-bottom: 15px;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+.wrapper {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
 
-        .container {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 4px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-left: 10px solid #8d6e63; /* Aksen punggung buku */
-        }
+h2 {
+    color: var(--dark);
+    margin-bottom: 20px;
+}
 
-        /* 🔘 Tombol Navigasi */
-        .action-bar {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 25px;
-        }
+/* BUTTON */
+.btn {
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
 
-        .btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 2px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
-            transition: 0.3s;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-        }
+.btn-back {
+    background: white;
+    border: 1px solid #ddd;
+    color: #555;
+}
 
-        .btn-secondary {
-            background: transparent;
-            color: #8d6e63;
-            border: 1px solid #8d6e63;
-        }
+.btn-add {
+    background: var(--primary);
+    color: white;
+}
 
-        .btn-secondary:hover {
-            background: #8d6e63;
-            color: white;
-        }
+/* SEARCH */
+.search-box input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+}
 
-        .btn-primary {
-            background: #2c3e50; /* Biru tinta tua */
-            color: #f4f1ea;
-            box-shadow: 3px 3px 0px #1a252f;
-        }
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
 
-        .btn-primary:hover {
-            background: #34495e;
-            transform: translate(-1px, -1px);
-        }
+thead th {
+    font-size: 12px;
+    color: #888;
+    text-align: left;
+    padding: 10px;
+}
 
-        /* 📊 Tabel Katalog Buku */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            background: white;
-        }
+tbody tr {
+    background: white;
+    border-radius: 10px;
+    transition: 0.2s;
+}
 
-        th {
-            background-color: #efede7;
-            color: #5d4037;
-            text-transform: uppercase;
-            font-size: 13px;
-            padding: 15px;
-            border-top: 2px solid #5d4037;
-            border-bottom: 2px solid #5d4037;
-            text-align: center;
-        }
+tbody tr:hover {
+    transform: scale(1.01);
+}
 
-        td {
-            padding: 15px;
-            border-bottom: 1px solid #ede7f6;
-            font-size: 14px;
-            color: #4e342e;
-            text-align: center;
-        }
+td {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
 
-        tr:nth-child(even) {
-            background-color: #faf9f6;
-        }
+td:first-child {
+    border-left: 1px solid #eee;
+    border-radius: 10px 0 0 10px;
+}
 
-        tr:hover {
-            background-color: #fff9c4; /* Efek stabilo */
-        }
+td:last-child {
+    border-right: 1px solid #eee;
+    border-radius: 0 10px 10px 0;
+}
 
-        /* Badge untuk ID dan Stok */
-        .id-label {
-            font-family: 'Courier New', Courier, monospace;
-            background: #e0e0e0;
-            padding: 2px 6px;
-            font-weight: bold;
-        }
+/* COVER */
+.cover-img {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
 
-        .stok-label {
-            font-weight: bold;
-            color: #2c3e50;
-        }
+/* AKSI */
+.aksi a {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    text-decoration: none;
+}
 
-        /* Aksi */
-        .aksi {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-        }
+.edit {
+    background: #fff7ed;
+    color: #c2410c;
+}
 
-        .btn-edit {
-            color: #1976d2;
-            border: 1px solid #1976d2;
-            padding: 4px 10px;
-            font-size: 11px;
-            font-weight: bold;
-            text-decoration: none;
-            text-transform: uppercase;
-            border-radius: 3px;
-        }
+.hapus {
+    background: #fef2f2;
+    color: #b91c1c;
+}
 
-        .btn-edit:hover {
-            background: #1976d2;
-            color: white;
-        }
+.stok {
+    background: #e0f2fe;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
 
-        .btn-hapus {
-            color: #d32f2f;
-            border: 1px solid #d32f2f;
-            padding: 4px 10px;
-            font-size: 11px;
-            font-weight: bold;
-            text-decoration: none;
-            text-transform: uppercase;
-            border-radius: 3px;
-        }
+/* HEADER TOOLS */
+.header-tools {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
 
-        .btn-hapus:hover {
-            background: #d32f2f;
-            color: white;
-        }
-    </style>
+</style>
 </head>
 
 <body>
 
 <div class="wrapper">
-    <h2>📚 Katalog Koleksi Buku</h2>
 
-    <div class="container">
+<h2>📚 Katalog Buku</h2>
 
-        <div class="action-bar">
-            <a href="<?= base_url('index.php/admin/dashboard') ?>" class="btn btn-secondary">« Kembali </a>
-            <a href="<?= base_url('index.php/admin/buku/tambah') ?>" class="btn btn-primary">+ Tambah Buku</a>
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Judul Buku</th>
-                    <th>Penerbit</th>
-                    <th>Tahun</th>
-                    <th>Stok</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-          <tbody>
-    <?php $no = 1; ?>
-    <?php foreach($buku as $b): ?>
-    <tr>
-        <td>
-            <span class="id-label"><?= $no++; ?></span>
-        </td>
-
-        <td><?= $b->nama_buku ?></td>
-        <td><?= $b->penerbit ?></td>
-        <td><?= $b->tahun_terbit ?></td>
-        <td><?= $b->stok ?></td>
-
-        <td class="aksi" style="text-align:center;">
-            <a href="<?= base_url('index.php/admin/buku/edit/'.$b->id_buku) ?>" class="edit">Edit</a>
-            <a href="<?= base_url('index.php/admin/buku/hapus/'.$b->id_buku) ?>"
-               onclick="return confirm('Hapus buku ini?')" class="hapus">Hapus</a>
-        </td>
-    </tr>
-    <?php endforeach; ?>
-</tbody>
-        </table>
-
-    </div>
+<div class="header-tools">
+    <a href="<?= base_url('index.php/admin/dashboard') ?>" class="btn btn-back">⬅ Kembali</a>
+    <a href="<?= base_url('index.php/admin/buku/tambah') ?>" class="btn btn-add">+ Tambah Buku</a>
 </div>
+
+<div class="search-box">
+    <input type="text" id="cariBuku" placeholder="Cari buku...">
+</div>
+
+<table>
+<thead>
+<tr>
+    <th>No</th>
+    <th>Cover</th> <!-- 🔥 TAMBAHAN -->
+    <th>Judul</th>
+    <th>Penerbit</th>
+    <th>Tahun</th>
+    <th>Stok</th>
+    <th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="daftarBuku">
+<?php $no=1; foreach($buku as $b): ?>
+<tr>
+    <td><?= $no++; ?></td>
+
+    <!-- 🔥 COVER -->
+    <td>
+        <?php if($b->cover): ?>
+            <img src="<?= base_url('uploads/cover/'.$b->cover) ?>" class="cover-img" alt="Cover">
+        <?php else: ?>
+            <span style="font-size:12px;color:#999;">No Image</span>
+        <?php endif; ?>
+    </td>
+
+    <td><?= $b->nama_buku ?></td>
+    <td><?= $b->penerbit ?></td>
+    <td><?= $b->tahun_terbit ?></td>
+
+    <td><span class="stok"><?= $b->stok ?></span></td>
+
+    <td class="aksi">
+        <a href="<?= base_url('index.php/admin/buku/edit/'.$b->id_buku) ?>" class="edit">Edit</a>
+        <a href="<?= base_url('index.php/admin/buku/hapus/'.$b->id_buku) ?>" class="hapus"
+           onclick="return confirm('Hapus buku ini?')">Hapus</a>
+    </td>
+</tr>
+<?php endforeach; ?>
+</tbody>
+</table>
+
+</div>
+
+<script>
+document.getElementById('cariBuku').addEventListener('keyup', function(){
+    let val = this.value.toLowerCase();
+    let rows = document.querySelectorAll('#daftarBuku tr');
+
+    rows.forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(val) ? '' : 'none';
+    });
+});
+</script>
 
 </body>
 </html>

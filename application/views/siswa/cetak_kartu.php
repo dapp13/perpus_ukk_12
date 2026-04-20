@@ -116,10 +116,38 @@
             transform: rotate(-15deg);
             pointer-events: none;
         }
+
+      .btn-kembali {
+    position: fixed;   /* penting */
+    top: 20px;
+    left: 20px;
+    z-index: 9999;     /* biar di atas kartu */
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-kembali:hover {
+    background-color: #1a252f;
+}
+@media print {
+    body { background: none !important; }
+    .btn-cetak, .btn-kembali { display: none; }
+}
     </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 </head>
 
 <body onload="window.print()">
+
+<button class="btn-kembali"
+onclick="window.location.href='<?= base_url('index.php/siswa') ?>'">
+    ⬅ Kembali
+</button>
 
 <div class="kartu">
     <div class="watermark">SIPERPUS</div>
@@ -129,35 +157,58 @@
         <p>Literasi adalah jendela dunia</p>
     </div>
 
-    <table>
-       <tr>
-    <td rowspan="5">
+    <table style="width:100%;">
+<tr>
+    <!-- KOLOM KIRI: DATA -->
+    <td style="vertical-align:top; width:65%;">
+        
+       <table style="width:100%;">
+<tr>
+    <!-- KOLOM KIRI: DATA -->
+    <td style="vertical-align:top; width:65%;">
+        
+        <table>
+            <tr>
+                <td class="label">Nama</td>
+                <td class="isi">: <?= $anggota->nama_anggota ?></td>
+            </tr>
+            <tr>
+                <td class="label">NIS</td>
+                <td class="isi">: <?= $anggota->nis ?></td>
+            </tr>
+            <tr>
+                <td class="label">Kelas</td>
+                <td class="isi">: <?= $anggota->kelas ?></td>
+            </tr>
+            <tr>
+                <td class="label">Jurusan</td>
+                <td class="isi">: <?= $anggota->jurusan ?></td>
+            </tr>
+        </table>
+
     </td>
-    <td>Nama</td>
-    <td>: <?= $anggota->nama_anggota ?></td>
+
+    <!-- KOLOM KANAN: BARCODE -->
+    <td style="vertical-align:top; width:35%; text-align:center;">
+        <svg id="barcode"></svg>
+    </td>
 </tr>
-<tr>
-    <td>NIS</td>
-    <td>: <?= $anggota->nis ?></td>
-</tr>
-<tr>
-    <td>Kelas</td>
-    <td>: <?= $anggota->kelas ?></td>
-</tr>
-<tr>
-    <td>Jurusan</td>
-    <td>: <?= $anggota->jurusan ?></td>
-</tr>
-<tr>
-    <td>ID</td>
-    <td>: <?= $anggota->id_anggota ?></td>
-</tr>
-    </table>
+</table>
 
     <div class="footer-kartu">
         Berlaku selama menjadi siswa aktif sekolah.
     </div>
 </div>
+
+<script>
+    JsBarcode("#barcode", "<?= $anggota->id_anggota ?>", {
+        format: "CODE128",
+        width: 2,
+        height: 50,
+        displayValue: true
+    });
+</script>
+
 
 </body>
 </html>

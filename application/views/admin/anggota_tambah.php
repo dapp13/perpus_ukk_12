@@ -5,120 +5,162 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Anggota | SIPERPUS</title>
 
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <style>
-        /* Menggunakan font serif agar selaras dengan tema perpustakaan */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-body: #f8fafc;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Georgia', serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: #f4f1ea; /* Krem kertas */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
-            
-            /* Posisi tengah */
-            height: 100vh;
+            padding: 40px 20px;
+            background-color: var(--bg-body);
+            color: var(--text-main);
             display: flex;
             justify-content: center;
             align-items: center;
+            min-height: 100vh;
         }
 
         .wrapper {
             width: 100%;
-            max-width: 400px;
-            padding: 20px;
+            max-width: 600px;
         }
 
-        h2 {
-            color: #5d4037;
+        /* HEADER */
+        .form-header {
             text-align: center;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            border-bottom: 2px double #d7ccc8;
-            padding-bottom: 10px;
+            margin-bottom: 30px;
         }
 
-        .container {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 4px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border-left: 8px solid #8d6e63; /* Aksen punggung buku */
+        .form-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            margin: 8px 0 0;
+            font-size: 0.95rem;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        /* FORM ELEMENTS */
+        .form-group {
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #5d4037;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
-            border-radius: 2px;
-            border: 1px solid #d7ccc8;
-            background-color: #fafafa;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text-main);
+            background-color: #fcfcfc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
             outline: none;
-            box-sizing: border-box;
-            font-family: 'Georgia', serif;
-            transition: 0.3s;
         }
 
         input:focus {
-            border-color: #8d6e63;
-            background-color: #fff;
-            box-shadow: 0 0 5px rgba(141, 110, 99, 0.2);
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
         }
 
-        /* 🔵 Tombol Simpan (Biru Tinta) */
+        input::placeholder {
+            color: #cbd5e1;
+        }
+
+        /* BUTTONS */
         .btn-submit {
-            display: block;
+            margin-top: 10px;
             width: 100%;
-            padding: 14px;
-            background: #2c3e50; /* Biru tinta tua */
-            color: #f4f1ea;
+            padding: 16px;
             border: none;
-            border-radius: 2px;
-            font-weight: bold;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 3px 3px 0px #1a252f;
-            transition: 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
         }
 
         .btn-submit:hover {
-            background: #34495e;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px #1a252f;
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
         }
 
         .btn-submit:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px #1a252f;
+            transform: translateY(0);
         }
 
-        /* 🔴 Tombol Kembali (Gaya Minimalis) */
         .btn-back {
-            display: block;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             margin-top: 20px;
             text-decoration: none;
-            color: #8d6e63;
-            font-size: 13px;
-            font-weight: bold;
-            text-transform: uppercase;
-            transition: 0.3s;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s;
         }
 
         .btn-back:hover {
-            color: #3e2723;
-            text-decoration: underline;
+            color: var(--primary);
+        }
+
+        /* GRID FOR COMPACT INPUTS */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .form-row { grid-template-columns: 1fr; }
+            .card { padding: 25px; }
         }
     </style>
 </head>
@@ -126,44 +168,81 @@
 <body>
 
 <div class="wrapper">
-    <h2>📖 Pendaftaran</h2>
+    <div class="form-header">
+        <h2>Pendaftaran Anggota</h2>
+        <p>Lengkapi formulir di bawah untuk menambahkan anggota baru.</p>
+    </div>
 
-    <div class="container">
+    <div class="card">
         <form id="formAnggota">
-            <label>Nama Lengkap</label>
-            <input type="text" name="nama_anggota" placeholder="Contoh: Ahmad Subardjo" required>
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama_anggota" placeholder="Contoh: Budi Santoso" required>
+            </div>
 
-            <label>Alamat Domisili</label>
-            <input type="text" name="alamat" placeholder="Nama Jalan, Kota" required>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Kelas</label>
+                    <input type="text" name="kelas" placeholder="Contoh: XII" required>
+                </div>
+                <div class="form-group">
+                    <label>Jurusan</label>
+                    <input type="text" name="jurusan" placeholder="Contoh: RPL" required>
+                </div>
+            </div>
 
-            <label>No. Telepon Aktif</label>
-            <input type="text" name="telp" placeholder="0812xxxx" required>
+            <div class="form-group">
+                <label>Alamat Rumah</label>
+                <input type="text" name="alamat" placeholder="Jl. Merdeka No. 123..." required>
+            </div>
 
-            <button type="submit" class="btn-submit">Simpan </button>
+            <div class="form-group">
+                <label>Nomor Telepon</label>
+                <input type="tel" name="telp" placeholder="0812xxxx" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Simpan Data Anggota</button>
         </form>
 
-        <a href="<?= base_url('index.php/admin/anggota') ?>" class="btn-back">« Kembali </a>
+        <a href="<?= base_url('index.php/admin/anggota') ?>" class="btn-back">
+            <span>←</span> Kembali ke Daftar Anggota
+        </a>
     </div>
 </div>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
 $("#formAnggota").submit(function(e){
     e.preventDefault();
+
+    // Menampilkan loading sederhana
+    const btn = $(".btn-submit");
+    btn.html("Menyimpan...").prop("disabled", true);
 
     $.ajax({
         url: "<?= base_url('index.php/admin/anggota/simpan') ?>",
         type: "POST",
         data: $(this).serialize(),
         dataType: "json",
-        success: function(res){
-            alert("Data Anggota Berhasil Diarsipkan!");
+        success: function(response){
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: 'Data anggota telah ditambahkan ke sistem.',
+                confirmButtonColor: '#2563eb'
+            });
             $("#formAnggota")[0].reset();
-            // Optional: Redirect kembali ke daftar anggota
-            // window.location.href = "<?= base_url('index.php/admin/anggota') ?>";
+            btn.html("Simpan Data Anggota").prop("disabled", false);
         },
         error: function(){
-            alert("Gagal menyimpan data. Silakan periksa koneksi atau inputan.");
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: 'Terjadi kesalahan saat menyimpan data.',
+                confirmButtonColor: '#ef4444'
+            });
+            btn.html("Simpan Data Anggota").prop("disabled", false);
         }
     });
 });

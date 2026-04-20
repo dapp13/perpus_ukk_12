@@ -5,273 +5,267 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Siswa | SIPERPUS</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --bg-body: #f8fafc;
+            --sidebar-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+        }
+
         * {
-            transition: 0.3s ease;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
         }
 
         body {
             margin: 0;
-            font-family: 'Georgia', serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
             display: flex;
-            background-color: #f4f1ea;
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
             min-height: 100vh;
         }
 
+        /* ================= SIDEBAR ================= */
         .sidebar {
-            width: 240px;
-            background-color: #2c3e50;
-            padding: 30px 20px;
-            color: #f4f1ea;
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            padding: 40px 24px;
             display: flex;
             flex-direction: column;
-            border-right: 5px solid #8d6e63;
+            border-right: 1px solid var(--border);
+            position: fixed;
+            height: 100vh;
         }
 
-        .profile {
-            text-align: center;
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
             margin-bottom: 40px;
-            padding-bottom: 20px;
-            border-bottom: 1px double rgba(244, 241, 234, 0.3);
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .profile h3 {
-            margin: 10px 0 5px;
+        .profile-section {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary-light);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .profile-icon {
+            font-size: 40px;
+            background: var(--white);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-section h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .profile-section small {
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .status-badge {
-            display: inline-block;
-            margin-top: 8px;
-            font-size: 10px;
-            background: #8d6e63;
-            color: white;
-            padding: 3px 10px;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .sidebar a {
-            display: block;
-            padding: 12px 15px;
-            margin: 5px 0;
-            color: #f4f1ea;
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            color: var(--text-muted);
             text-decoration: none;
+            font-weight: 600;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+
+        .sidebar a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            transform: translateX(5px);
         }
 
         .sidebar a.active {
-            background: #8d6e63;
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.3);
         }
 
         .logout {
             margin-top: auto;
-            background: #c62828;
-            text-align: center;
+            color: #ef4444 !important;
         }
 
+        .logout:hover {
+            background: #fef2f2 !important;
+        }
+
+        /* ================= MAIN CONTENT ================= */
         .main {
             flex: 1;
-            padding: 40px;
+            margin-left: 280px;
+            padding: 60px;
         }
 
-        .card {
-            background: #ffffff;
-            padding: 40px;
-            border-left: 10px solid #8d6e63;
+        .welcome-card {
+            background: var(--white);
+            padding: 45px;
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
             position: relative;
+            overflow: hidden;
         }
 
-        .card h2 {
-            margin-top: 0;
+        .welcome-card::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0;
+            width: 150px; height: 150px;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, transparent 100%);
+            border-radius: 0 0 0 100%;
+        }
+
+        .welcome-card h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.025em;
+        }
+
+        .welcome-card p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 30px 0;
         }
 
         .quote-box {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            padding: 25px;
+            background: var(--bg-body);
+            border-radius: 18px;
+            border-left: 6px solid var(--primary);
             font-style: italic;
-            border-left: 3px solid #d7ccc8;
-            padding-left: 20px;
-            margin-top: 30px;
         }
 
-        /* 🔥 WRAPPER CHART */
-        .chart-container {
-            width: 500px;
-            height: 300px;
-            margin: 20px auto;
+        .quote-author {
+            display: block;
+            margin-top: 10px;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
         }
 
-        /* 🌙 DARK MODE */
-        body.dark {
-            background: #121212;
-            color: #e0e0e0;
-        }
-
-        body.dark .sidebar {
-            background: #1e1e1e;
-            border-right: 5px solid #444;
-        }
-
-        body.dark .sidebar a {
-            color: #ccc;
-        }
-
-        body.dark .sidebar a.active {
-            background: #444;
-        }
-
-        body.dark .card {
-            background: #1e1e1e;
-            color: #fff;
-            border-left: 10px solid #555;
-        }
-
-        body.dark .quote-box {
-            border-left: 3px solid #555;
-            color: #ccc;
-        }
-
-        .dark-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 6px 10px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            background: #2c3e50;
-            color: white;
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .sidebar { width: 80px; padding: 30px 10px; }
+            .sidebar span, .profile-section, .brand-logo span:last-child { display: none; }
+            .main { margin-left: 80px; padding: 30px; }
+            .brand-logo { padding-left: 15px; }
         }
     </style>
 </head>
 
 <body>
 
-<div class="sidebar">
+<aside class="sidebar">
+    <div class="brand-logo">
+        <span>📖</span> <span>SIPERPUS</span>
+    </div>
 
-    <div class="profile">
-        <div style="font-size: 40px;">📖</div>
-        <h3><?= $this->session->userdata('username'); ?></h3>
-       <h2>Anggota Perpustakaan</h2>
-
-<h3><?= isset($anggota) ? $anggota->nama_anggota : 'Anggota' ?></h3>
-
-<span style="
-    display:inline-block;
-    padding:5px 12px;
-    background:#28a745;
-    color:white;
-    border-radius:20px;
-    font-size:12px;
-">
-🟢 Online
-</span>
+    <div class="profile-section">
+        <div class="profile-icon">👨‍🎓</div>
+        <h3><?= isset($anggota) ? $anggota->nama_anggota : 'Nama Siswa' ?></h3>
+        <small>@<?= $this->session->userdata('username'); ?></small>
+        <br>
+        <div class="status-badge">
+            <span style="width:8px; height:8px; background:#22c55e; border-radius:50%"></span>
+            Online
+        </div>
     </div>
 
     <nav>
-        <a href="<?= base_url('index.php/siswa') ?>" class="active">🏠 Dashboard</a>
-        <a href="<?= base_url('index.php/siswa/daftar_buku') ?>">📚 Katalog Buku</a>
-        <a href="<?= base_url('index.php/siswa/riwayat') ?>">🕓 Riwayat</a>
+        <a href="<?= site_url('siswa') ?>" class="active">🏠 <span>Dashboard</span></a>
+        <a href="<?= site_url('siswa/daftar_buku') ?>">📚 <span>Katalog Buku</span></a>
+        <a href="<?= site_url('siswa/riwayat') ?>">🕓 <span>Riwayat</span></a>
+        <a href="<?= site_url('siswa/profil') ?>">👤 <span>Profil Saya</span></a>
+        
+        <a href="<?= site_url('logout') ?>" class="logout">🚪 <span>Keluar</span></a>
     </nav>
+</aside>
 
-    <a href="<?= base_url('index.php/siswa/cetak_kartu') ?>" target="_blank">
-       🖨️ Cetak Kartu Anggota
-    </a>
+<main class="main">
 
-    <a href="<?= base_url('index.php/logout') ?>" class="logout">🚪 Keluar</a>
+    <div class="welcome-card">
+        <h2>Dashboard Siswa</h2>
+        <p>Halo, <strong><?= $this->session->userdata('username'); ?></strong>. Senang melihatmu kembali hari ini! ✨</p>
 
-</div>
-
-<div class="main">
-    <div class="card">
-
-        <button onclick="toggleDarkMode()" id="btnDark" class="dark-btn">🌙</button>
-
-        <h2>📊 Beranda Pustaka</h2>
-        <p>Selamat datang, <strong><?= $this->session->userdata('username'); ?></strong> 👋</p>
-
-        <hr>
+        <div class="divider"></div>
 
         <div class="quote-box">
-            "Kamu bisa tersesat di perpustakaan mana pun, berapa pun ukurannya.
+            "Kamu bisa tersesat di perpustakaan mana pun, berapa pun ukurannya. 
             Tetapi, makin kamu tersesat, makin banyak hal yang akan kamu temukan."
-            - Dhava Nuryansyah
+            <span class="quote-author">— Dhava Nuryansyah</span>
         </div>
-
-        <hr>
-
-        <h3>📚 Statistik Buku</h3>
-        <p>Total Buku: <strong><?= $total_buku; ?></strong></p>
-
-        <!-- 🔥 CHART SUDAH DIKECILKAN -->
-        <div class="chart-container">
-            <canvas id="chartBuku"></canvas>
+        
+        <div style="margin-top: 30px;">
+            <a href="<?= site_url('siswa/daftar_buku') ?>" 
+               style="background: var(--primary); color: white; padding: 12px 24px; border-radius: 12px; text-decoration: none; font-weight: 700; display: inline-block;">
+               Mulai Eksplorasi Buku
+            </a>
         </div>
-
     </div>
-</div>
 
-<script>
-function toggleDarkMode() {
-    document.body.classList.toggle('dark');
-
-    let btn = document.getElementById('btnDark');
-
-    if (document.body.classList.contains('dark')) {
-        localStorage.setItem('darkMode', 'on');
-        btn.innerHTML = '☀️';
-    } else {
-        localStorage.setItem('darkMode', 'off');
-        btn.innerHTML = '🌙';
-    }
-}
-
-// auto load dark mode
-if (localStorage.getItem('darkMode') === 'on') {
-    document.body.classList.add('dark');
-    document.getElementById('btnDark').innerHTML = '☀️';
-}
-
-// ================== CHART ==================
-var ctx = document.getElementById('chartBuku').getContext('2d');
-
-var chartBuku = new Chart(ctx, {
-    type: 'bar',
-    data: {
-        labels: [
-            <?php foreach($buku_kategori as $b){ ?>
-                "<?= $b->kategori; ?>",
-            <?php } ?>
-        ],
-        datasets: [{
-            label: 'Jumlah Buku',
-            data: [
-                <?php foreach($buku_kategori as $b){ ?>
-                    <?= $b->jumlah; ?>,
-                <?php } ?>
-            ],
-            borderWidth: 1
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false
-    }
-});
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script>
-<?php if ($this->session->flashdata('login_success')) : ?>
-Swal.fire({
-    icon: 'success',
-    title: 'Login Berhasil!',
-    text: 'Selamat datang 👋',
-    showConfirmButton: false,
-    timer: 2000
-});
-<?php endif; ?>
-</script>
+</main>
 
 </body>
 </html>

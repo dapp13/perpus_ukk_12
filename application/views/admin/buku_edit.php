@@ -1,159 +1,154 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sunting Koleksi Buku | SIPERPUS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Buku | SIPERPUS</title>
 
-    <style>
-        /* Menggunakan font serif agar selaras dengan tema perpustakaan */
-        body {
-            font-family: 'Georgia', serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f1ea; /* Krem kertas */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
-            
-            /* Posisi tengah */
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #f4f6f9;
+}
 
-        .wrapper {
-            width: 100%;
-            max-width: 400px;
-            padding: 20px;
-        }
+.wrapper {
+    max-width: 700px;
+    margin: auto;
+}
 
-        h2 {
-            color: #5d4037;
-            text-align: center;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            border-bottom: 2px double #d7ccc8;
-            padding-bottom: 10px;
-        }
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
 
-        .card {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 4px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border-left: 8px solid #8d6e63; /* Aksen punggung buku */
-            text-align: left;
-        }
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-top: 5px solid #2d6cdf;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #5d4037;
-        }
+/* TABLE FORM */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 6px 0 18px;
-            border-radius: 2px;
-            border: 1px solid #d7ccc8;
-            background-color: #fafafa;
-            outline: none;
-            box-sizing: border-box;
-            font-family: 'Georgia', serif;
-            transition: 0.3s;
-        }
+td {
+    padding: 10px;
+    vertical-align: top;
+}
 
-        input:focus {
-            border-color: #8d6e63;
-            background-color: #fff;
-            box-shadow: 0 0 5px rgba(141, 110, 99, 0.2);
-        }
+td:first-child {
+    width: 35%;
+    font-weight: bold;
+    color: #333;
+}
 
-        /* 🔵 Tombol Update (Biru Tinta) */
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 14px;
-            background: #2c3e50; /* Biru tinta tua */
-            color: #f4f1ea;
-            border: none;
-            border-radius: 2px;
-            font-weight: bold;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            box-shadow: 3px 3px 0px #1a252f;
-            transition: 0.2s;
-        }
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
 
-        .btn:hover {
-            background: #34495e;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px #1a252f;
-        }
+/* BUTTON */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background: #2d6cdf;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .btn:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px #1a252f;
-        }
+.btn-submit:hover {
+    background: #1f5ed6;
+}
 
-        /* 🔴 Tombol Kembali (Minimalis Cokelat) */
-        .btn-back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            text-decoration: none;
-            color: #8d6e63;
-            font-size: 13px;
-            font-weight: bold;
-            text-transform: uppercase;
-            transition: 0.3s;
-        }
-
-        .btn-back:hover {
-            color: #3e2723;
-            text-decoration: underline;
-        }
-    </style>
+/* BACK */
+.btn-back {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    background: white;
+}
+</style>
 </head>
 
 <body>
 
 <div class="wrapper">
-    <h2>✏️ Perbarui Buku</h2>
 
-    <div class="card">
+<h2>✏️ Edit Buku</h2>
 
-        <form method="post" action="<?= base_url('index.php/admin/buku/update/'.$buku->id_buku) ?>">
+<div class="card">
 
-            <input type="hidden" name="id_buku" value="<?= $buku->id_buku ?>">
+<form method="post" enctype="multipart/form-data" action="<?= base_url('index.php/admin/buku/update/'.$buku->id_buku) ?>">
+<input type="hidden" name="id_buku" value="<?= $buku->id_buku ?>">
 
-            <label>Judul Buku</label>
-            <input type="text" name="nama_buku" value="<?= $buku->nama_buku ?>" required>
+<table>
 
-            <label>Tahun Terbit</label>
-            <input type="number" name="tahun_terbit" value="<?= $buku->tahun_terbit ?>" min="1900" max="<?= date('Y') ?>" required>
+<tr>
+    <td>Judul Buku</td>
+    <td><input type="text" name="nama_buku" value="<?= $buku->nama_buku ?>" required></td>
+</tr>
 
-            <label>Penerbit</label>
-            <input type="text" name="penerbit" value="<?= $buku->penerbit ?>" required>
+<tr>
+    <td>Tahun Terbit</td>
+    <td><input type="number" name="tahun_terbit" value="<?= $buku->tahun_terbit ?>" min="1900" max="<?= date('Y') ?>" required></td>
+</tr>
 
-            <label>Stok Tersedia</label>
-            <input type="number" name="stok" value="<?= $buku->stok ?>" min="0" required>
+<tr>
+    <td>Penerbit</td>
+    <td><input type="text" name="penerbit" value="<?= $buku->penerbit ?>" required></td>
+</tr>
 
-            <button type="submit" class="btn">Simpan Perubahan</button>
+<tr>
+    <td>Cover Buku</td>
+    <td>
+        <input type="file" name="cover" accept="image/*">
+        <br><br>
 
-        </form>
+        <?php if($buku->cover): ?>
+            <small>Cover saat ini:</small><br>
+            <img src="<?= base_url('uploads/cover/'.$buku->cover) ?>" 
+                 style="width:120px;border-radius:6px;margin-top:5px;">
+        <?php else: ?>
+            <small>Tidak ada cover</small>
+        <?php endif; ?>
+    </td>
+</tr>
 
-        <a href="<?= base_url('index.php/admin/buku') ?>" class="btn-back">« Batal & Kembali</a>
+<tr>
+    <td>Stok</td>
+    <td><input type="number" name="stok" value="<?= $buku->stok ?>" min="0" required></td>
+</tr>
 
-    </div>
+</table>
+
+<button type="submit" class="btn-submit">Simpan Perubahan</button>
+
+</form>
+
+<a href="<?= base_url('index.php/admin/buku') ?>" class="btn-back">⬅ Kembali</a>
+
+</div>
+
 </div>
 
 </body>

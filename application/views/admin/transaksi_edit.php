@@ -1,178 +1,163 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Data Sirkulasi | SIPERPUS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Transaksi | SIPERPUS</title>
 
-    <style>
-        /* Menggunakan font serif untuk kesan klasik */
-        body {
-            font-family: 'Georgia', serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f1ea; /* Krem kertas */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            color: #3e2723;
-            
-            /* Posisi tengah */
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background: #f4f6f9;
+}
 
-        .wrapper {
-            width: 100%;
-            max-width: 450px;
-            padding: 20px;
-        }
+.wrapper {
+    max-width: 700px;
+    margin: auto;
+}
 
-        h2 {
-            color: #5d4037;
-            text-align: center;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            border-bottom: 2px double #d7ccc8;
-            padding-bottom: 10px;
-        }
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
 
-        .container {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 4px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border-left: 8px solid #8d6e63; /* Aksen punggung buku */
-        }
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-top: 5px solid #2d6cdf;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 14px;
-            color: #5d4037;
-        }
+/* TABLE FORM */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
 
-        /* Styling untuk Input, Select, dan Date */
-        input, select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
-            border-radius: 2px;
-            border: 1px solid #d7ccc8;
-            background-color: #fafafa;
-            outline: none;
-            box-sizing: border-box;
-            font-family: 'Georgia', serif;
-            font-size: 14px;
-            transition: 0.3s;
-        }
+td {
+    padding: 10px;
+    vertical-align: top;
+}
 
-        input:focus, select:focus {
-            border-color: #8d6e63;
-            background-color: #fff;
-            box-shadow: 0 0 5px rgba(141, 110, 99, 0.2);
-        }
+td:first-child {
+    width: 35%;
+    font-weight: bold;
+    color: #333;
+}
 
-        /* 🔵 Tombol Update (Biru Tinta) */
-        .btn-update {
-            display: block;
-            width: 100%;
-            padding: 14px;
-            background: #2c3e50; /* Biru tinta tua */
-            color: #f4f1ea;
-            border: none;
-            border-radius: 2px;
-            font-weight: bold;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            box-shadow: 3px 3px 0px #1a252f;
-            transition: 0.2s;
-            margin-top: 10px;
-        }
+/* INPUT & SELECT */
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
 
-        .btn-update:hover {
-            background: #34495e;
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px #1a252f;
-        }
+/* BUTTON */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background: #2d6cdf;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .btn-update:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px #1a252f;
-        }
+.btn-submit:hover {
+    background: #1f5ed6;
+}
 
-        /* 🔴 Tombol Kembali */
-        .btn-back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            text-decoration: none;
-            color: #8d6e63;
-            font-size: 13px;
-            font-weight: bold;
-            text-transform: uppercase;
-            transition: 0.3s;
-        }
+/* BACK */
+.btn-back {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    background: white;
+}
 
-        .btn-back:hover {
-            color: #3e2723;
-            text-decoration: underline;
-        }
-
-        .helper-text {
-            font-size: 11px;
-            color: #8d6e63;
-            margin-top: -15px;
-            margin-bottom: 15px;
-            font-style: italic;
-        }
-    </style>
+/* NOTE */
+.note {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+</style>
 </head>
 
 <body>
 
 <div class="wrapper">
-    <h2>✏️ Koreksi Transaksi</h2>
 
-    <div class="container">
-        <form method="post" action="<?= base_url('index.php/admin/transaksi/update/'.$transaksi->id_transaksi) ?>">
+<h2>✏️ Edit Transaksi</h2>
 
-            <label>Nama Peminjam</label>
-            <select name="id_anggota">
-                <?php foreach($anggota as $a): ?>
-                <option value="<?= $a->id_anggota ?>" <?= $a->id_anggota == $transaksi->id_anggota ? 'selected' : '' ?>>
-                    <?= $a->nama_anggota ?>
-                </option>
-                <?php endforeach; ?>
-            </select>
+<div class="card">
 
-            <label>Judul Buku</label>
-            <select name="id_buku">
-                <?php foreach($buku as $b): ?>
-                <option value="<?= $b->id_buku ?>" <?= $b->id_buku == $transaksi->id_buku ? 'selected' : '' ?>>
-                    <?= $b->nama_buku ?>
-                </option>
-                <?php endforeach; ?>
-            </select>
+<form method="post" action="<?= base_url('index.php/admin/transaksi/update/'.$transaksi->id_transaksi) ?>">
 
-            <label>Tanggal Pinjam</label>
-            <input type="date" name="tanggal_pinjam" value="<?= $transaksi->tanggal_pinjam ?>">
+<table>
 
-            <label>Tanggal Kembali</label>
-            <input type="date" name="tanggal_kembali" value="<?= $transaksi->tanggal_kembali ?>">
-            <p class="helper-text">*Kosongkan jika buku belum dikembalikan</p>
+<tr>
+    <td>Nama Peminjam</td>
+    <td>
+        <select name="id_anggota">
+            <?php foreach($anggota as $a): ?>
+            <option value="<?= $a->id_anggota ?>" <?= $a->id_anggota == $transaksi->id_anggota ? 'selected' : '' ?>>
+                <?= $a->nama_anggota ?>
+            </option>
+            <?php endforeach; ?>
+        </select>
+    </td>
+</tr>
 
-            <button type="submit" class="btn-update">Perbarui Catatan</button>
+<tr>
+    <td>Judul Buku</td>
+    <td>
+        <select name="id_buku">
+            <?php foreach($buku as $b): ?>
+            <option value="<?= $b->id_buku ?>" <?= $b->id_buku == $transaksi->id_buku ? 'selected' : '' ?>>
+                <?= $b->nama_buku ?>
+            </option>
+            <?php endforeach; ?>
+        </select>
+    </td>
+</tr>
 
-        </form>
+<tr>
+    <td>Tanggal Pinjam</td>
+    <td><input type="date" name="tanggal_pinjam" value="<?= $transaksi->tanggal_pinjam ?>"></td>
+</tr>
 
-        <a href="<?= base_url('index.php/admin/transaksi') ?>" class="btn-back">« Batal & Kembali</a>
-    </div>
+<tr>
+    <td>Tanggal Kembali</td>
+    <td>
+        <input type="date" name="tanggal_kembali" value="<?= $transaksi->tanggal_kembali ?>">
+        <div class="note">Kosongkan jika belum dikembalikan</div>
+    </td>
+</tr>
+
+</table>
+
+<button type="submit" class="btn-submit">Simpan Perubahan</button>
+
+</form>
+
+<a href="<?= base_url('index.php/admin/transaksi') ?>" class="btn-back">⬅ Kembali</a>
+
+</div>
+
 </div>
 
 </body>

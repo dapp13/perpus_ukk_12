@@ -77,7 +77,7 @@ body{
 
 <div class="kartu">
 
-    <h2>📚 KARTU ANGGOTA</h2>
+    <h2> KARTU ANGGOTA</h2>
 
     <div class="nama"><?= $anggota->nama_anggota ?></div>
 

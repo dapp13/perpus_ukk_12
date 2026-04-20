@@ -1,234 +1,316 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data Anggota Perpustakaan</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Anggota | SIPERPUS</title>
 
-<style>
-body {
-    font-family: 'Georgia', serif;
-    margin: 0;
-    padding: 40px 20px;
-    background-color: #f4f1ea;
-    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-    color: #3e2723;
-}
+    <style>
+        :root {
+            --primary: #1f3c88;
+            --accent: #2d6cdf;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #2c2c2c;
+            --border: #e6e6e6;
+        }
 
-.wrapper {
-    max-width: 950px;
-    margin: 0 auto;
-}
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
 
-h2 {
-    color: #5d4037;
-    text-align: center;
-    font-size: 2rem;
-    border-bottom: 3px double #d7ccc8;
-    padding-bottom: 15px;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
+        .wrapper {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
 
-.container {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 4px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    border-left: 10px solid #8d6e63;
-}
+        /* HEADER */
+        .header {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
 
-/* BUTTON */
-.action-bar {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
+        .header h2 {
+            margin: 0 0 15px 0;
+            font-size: 22px;
+            color: var(--primary);
+            text-align: center;
+        }
 
-.btn {
-    display: inline-block;
-    padding: 10px 20px;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-    border-radius: 2px;
-    text-transform: uppercase;
-}
+        /* ACTION BAR */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
 
-.btn-back {
-    background: transparent;
-    color: #8d6e63;
-    border: 1px solid #8d6e63;
-}
+        /* BUTTONS */
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-.btn-back:hover {
-    background: #8d6e63;
-    color: white;
-}
+        .btn-back {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: #555;
+        }
 
-.btn-add {
-    background: #2c3e50;
-    color: #f4f1ea;
-    box-shadow: 3px 3px 0px #1a252f;
-}
+        .btn-add {
+            background: var(--accent);
+            color: white;
+        }
 
-.btn-add:hover {
-    background: #34495e;
-}
+        .btn-add:hover {
+            background: #1f5ed6;
+            box-shadow: 0 4px 12px rgba(45, 108, 223, 0.3);
+        }
 
-/* TABLE */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-}
+        /* SEARCH */
+        .search {
+            flex: 1;
+            min-width: 250px;
+        }
 
-th {
-    background: #efede7;
-    color: #5d4037;
-    padding: 15px;
-    text-transform: uppercase;
-    font-size: 14px;
-    border-top: 2px solid #5d4037;
-    border-bottom: 2px solid #5d4037;
-    text-align: left;
-}
+        .search input {
+            width: 100%;
+            padding: 11px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            box-sizing: border-box;
+            transition: .2s;
+        }
 
-td {
-    padding: 15px;
-    border-bottom: 1px solid #ede7f6;
-    font-size: 15px;
-    color: #4e342e;
-}
+        .search input:focus {
+            border-color: var(--accent);
+        }
 
-tr:nth-child(even) {
-    background: #faf9f6;
-}
+        /* TABLE CARD */
+        .table-card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
 
-tr:hover {
-    background: #fff9c4;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-/* NO */
-.id-label {
-    font-family: monospace;
-    background: #e0e0e0;
-    padding: 3px 8px;
-    font-weight: bold;
-}
+        thead {
+            background: var(--primary);
+            color: white;
+        }
 
-/* ACTION BUTTONS */
-.aksi {
-    text-align: center;
-    white-space: nowrap;
-}
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
 
-.aksi a {
-    display: inline-block;
-    margin: 2px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: bold;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: 0.2s;
-}
+        tbody tr:hover {
+            background: #f9fbff;
+        }
 
-/* CETAK */
-.cetak {
-    color: #2c3e50;
-    border: 1px solid #2c3e50;
-}
+        /* BADGE */
+        .badge {
+            padding: 4px 10px;
+            font-size: 11px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
 
-.cetak:hover {
-    background: #2c3e50;
-    color: white;
-}
+        /* ACTIONS */
+        .aksi {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
 
-/* EDIT */
-.edit {
-    color: #1976d2;
-    border: 1px solid #1976d2;
-}
+        .aksi a {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
 
-.edit:hover {
-    background: #1976d2;
-    color: white;
-}
+        .edit { color: #f39c12; border-color: #f39c12 !important; }
+        .hapus { color: #e74c3c; border-color: #e74c3c !important; }
+        .cetak { color: #27ae60; border-color: #27ae60 !important; }
 
-/* HAPUS */
-.hapus {
-    color: #d32f2f;
-    border: 1px solid #d32f2f;
-}
+        .edit:hover { background: #f39c12; color: #fff; }
+        .hapus:hover { background: #e74c3c; color: #fff; }
+        .cetak:hover { background: #27ae60; color: #fff; }
 
-.hapus:hover {
-    background: #d32f2f;
-    color: white;
-}
-</style>
+        /* --- RESPONSIVE STRATEGY --- */
+        @media (max-width: 768px) {
+            .header h2 { font-size: 18px; }
+            
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search { order: 3; }
+            .btn-back { order: 1; }
+            .btn-add { order: 2; }
+
+            /* Sembunyikan Header Tabel */
+            thead {
+                display: none;
+            }
+
+            /* Ubah Baris Tabel jadi Card */
+            table, tbody, tr, td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            tr {
+                margin-bottom: 20px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 10px;
+                background: #fff;
+            }
+
+            td {
+                text-align: right;
+                padding: 10px 15px;
+                border-bottom: 1px solid #f1f1f1;
+                position: relative;
+            }
+
+            td:last-child {
+                border-bottom: none;
+                text-align: center;
+                padding-top: 15px;
+            }
+
+            /* Tambahkan Label di sisi kiri */
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                width: 45%;
+                text-align: left;
+                font-weight: 700;
+                color: var(--primary);
+                font-size: 12px;
+                text-transform: uppercase;
+            }
+
+            /* Reset style khusus untuk kolom Aksi di mobile */
+            td.aksi::before {
+                display: none;
+            }
+
+            .aksi {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="wrapper">
-<h2>📖 Anggota Perpustakaan</h2>
 
-<div class="container">
+    <div class="header">
+        <h2>📚 Data Anggota Perpustakaan</h2>
 
-<div class="action-bar">
-    <a href="<?= base_url('index.php/admin/dashboard') ?>" class="btn btn-back">« Kembali</a>
-    <a href="<?= base_url('index.php/admin/anggota/tambah') ?>" class="btn btn-add">+ Anggota Baru</a>
+        <div class="action-bar">
+            <a href="<?= base_url('index.php/admin/dashboard') ?>" class="btn btn-back">
+                ⬅ Kembali
+            </a>
+
+            <div class="search">
+                <input type="text" id="searchNama" placeholder="Cari nama anggota...">
+            </div>
+
+            <a href="<?= base_url('index.php/admin/anggota/tambah') ?>" class="btn btn-add">
+                + Tambah Anggota
+            </a>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Kelas</th>
+                    <th>Jurusan</th>
+                    <th>No HP</th>
+                    <th>Alamat</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <?php $no=1; foreach($anggota as $a): ?>
+                <tr>
+                    <td data-label="No"><?= $no++ ?></td>
+                    <td data-label="Nama"><b><?= $a->nama_anggota ?></b></td>
+                    <td data-label="Kelas"><span class="badge"><?= $a->kelas ?></span></td>
+                    <td data-label="Jurusan"><?= $a->jurusan ?></td>
+                    <td data-label="No HP"><?= $a->telp ?></td>
+                    <td data-label="Alamat"><?= $a->alamat ?></td>
+                    <td class="aksi">
+                        <a href="<?= site_url('admin/anggota/cetak_kartu/'.$a->id_anggota) ?>" class="cetak">Cetak</a>
+                        <a href="<?= base_url('index.php/admin/anggota/edit/'.$a->id_anggota) ?>" class="edit">Edit</a>
+                        <a href="<?= base_url('index.php/admin/anggota/hapus/'.$a->id_anggota) ?>" class="hapus" onclick="return confirm('Hapus data?')">Hapus</a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
 </div>
 
-<table>
-<thead>
-<tr>
-    <th>No</th>
-    <th>Nama Anggota</th>
-    <th>Kelas</th>
-    <th>Jurusan</th>
-    <th>No. Telepon</th>
-    <th>Alamat</th>
-    <th style="text-align:center;">Aksi</th>
-</tr>
-</thead>
+<script>
+    const search = document.getElementById("searchNama");
+    // Seleksi baris secara dinamis agar tidak error jika data kosong
+    search.addEventListener("keyup", function() {
+        const keyword = this.value.toLowerCase();
+        const rows = document.querySelectorAll("tbody tr");
 
-<tbody>
-<?php $no = 1; ?>
-<?php foreach($anggota as $a): ?>
-<tr>
-    <td><span class="id-label"><?= $no++; ?></span></td>
-
-    <td style="font-weight:bold;"><?= $a->nama_anggota ?></td>
-    <td><?= $a->kelas ?></td>
-    <td><?= $a->jurusan ?></td>
-    <td><?= $a->telp ?></td>
-    <td><?= $a->alamat ?></td>
-
-    <td class="aksi">
-        <a href="<?= site_url('admin/anggota/cetak_kartu/'.$a->id_anggota) ?>" class="cetak" target="_blank">
-            Cetak
-        </a>
-
-        <a href="<?= base_url('index.php/admin/anggota/edit/'.$a->id_anggota) ?>" class="edit">
-            Edit
-        </a>
-
-        <a href="<?= base_url('index.php/admin/anggota/hapus/'.$a->id_anggota) ?>"
-           onclick="return confirm('Hapus data anggota?')" class="hapus">
-            Hapus
-        </a>
-    </td>
-</tr>
-<?php endforeach; ?>
-</tbody>
-
-</table>
-
-</div>
-</div>
+        rows.forEach(row => {
+            // Kita asumsikan nama ada di kolom ke-2 (index 1)
+            // Di mode mobile, struktur children tetap sama
+            const nama = row.querySelector('td[data-label="Nama"]').innerText.toLowerCase();
+            row.style.display = nama.includes(keyword) ? "" : "none";
+        });
+    });
+</script>
 
 </body>
 </html>

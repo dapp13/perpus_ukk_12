@@ -175,4 +175,32 @@ public function update($id){
 
     redirect('admin/transaksi');
 }
+
+
+public function setujui($id)
+{
+    $trx = $this->db->get_where('transaksi', [
+        'id_transaksi' => $id
+    ])->row();
+
+    if (!$trx) show_404();
+
+    $this->db->where('id_transaksi', $id);
+    $this->db->update('transaksi', ['status' => 'dipinjam']);
+
+    $this->db->set('stok', 'stok-1', FALSE);
+    $this->db->where('id_buku', $trx->id_buku);
+    $this->db->update('buku');
+
+    redirect('admin/transaksi');
+}
+
+public function tolak($id)
+{
+    $this->db->where('id_transaksi', $id);
+    $this->db->update('transaksi', ['status' => 'ditolak']);
+
+    redirect('admin/transaksi');
+}
+
 }

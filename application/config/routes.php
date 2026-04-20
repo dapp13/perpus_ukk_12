@@ -49,7 +49,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'auth';
+$route['default_controller'] = 'landing';
 
 $route['login'] = 'auth';
 $route['logout'] = 'auth/logout';
@@ -57,18 +57,21 @@ $route['logout'] = 'auth/logout';
 $route['register'] = 'auth/register';
 $route['register/proses'] = 'auth/proses_register';
 
+// ADMIN
 $route['admin'] = 'admin/dashboard';
 
-$route['siswa'] = 'siswa/dashboard';
-$route['siswa'] = 'Siswa/index';
-$route['siswa/(:any)'] = 'Siswa/$1';
+// SISWA (FIX)
+$route['siswa'] = 'siswa/index';
+$route['siswa/(:any)'] = 'siswa/$1';
 $route['siswa/daftar_buku'] = 'siswa/daftar_buku';
 
+// ADMIN BUKU
 $route['admin/buku'] = 'admin/buku';
 $route['admin/buku/hapus/(:num)'] = 'admin/buku/hapus/$1';
 $route['admin/buku/edit/(:num)'] = 'admin/buku/edit/$1';
 $route['admin/buku/update'] = 'admin/buku/update';
 
+// ADMIN ANGGOTA
 $route['admin/anggota'] = 'admin/anggota';
 $route['admin/anggota/tambah'] = 'admin/anggota/tambah';
 $route['admin/anggota/simpan'] = 'admin/anggota/simpan';
@@ -76,11 +79,12 @@ $route['admin/anggota/edit/(:num)'] = 'admin/anggota/edit/$1';
 $route['admin/anggota/update/(:num)'] = 'admin/anggota/update/$1';
 $route['admin/anggota/hapus/(:num)'] = 'admin/anggota/hapus/$1';
 
+// TRANSAKSI
 $route['admin/transaksi'] = 'admin/transaksi';
 $route['admin/transaksi/tambah'] = 'admin/transaksi/tambah';
 $route['admin/transaksi/simpan'] = 'admin/transaksi/simpan';
 $route['admin/transaksi/kembali/(:num)'] = 'admin/transaksi/kembali/$1';
 $route['admin/transaksi/hapus/(:num)'] = 'admin/transaksi/hapus/$1';
 
-
-
+$route['404_override'] = '';
+$route['translate_uri_dashes'] = FALSE;
